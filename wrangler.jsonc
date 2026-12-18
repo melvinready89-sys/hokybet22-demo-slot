@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hokybet22",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  }
+}

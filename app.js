@@ -114,11 +114,7 @@ function renderHome() {
       </div>
     </section>
 
-    <section class="promo-strip">
-      <div><span class="promo-icon">${svgIcon("sparkle", "promo-illustration")}</span><div><strong>Promosi terbaru</strong><p>Lihat informasi dan ketentuan yang tersedia</p></div></div>
-      <button type="button" data-route="promotions" aria-label="Buka promosi">→</button>
-    </section>
-    <p class="responsible-note">18+ · Bermain dengan bijak. Fitur akun dan transaksi menunggu koneksi layanan.</p>`;
+`;
 }
 
 function renderGames(category = "") {

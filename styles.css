@@ -2117,3 +2117,185 @@ a {
     font-size: 8px !important;
   }
 }
+
+@media (max-width: 760px) {
+  .hero-banner {
+    height: clamp(250px, 38.6vw, 280px);
+    min-height: 250px;
+  }
+
+  .reference-banner {
+    top: -20.8vw;
+  }
+
+  #app-main {
+    padding-inline: 10px;
+  }
+
+  .quick-actions {
+    gap: 8px;
+    margin: 14px 4px;
+  }
+
+  .reference-action,
+  .reference-action img {
+    border-radius: 13px;
+  }
+}
+
+/* Exact reference artwork blocks */
+.hero-banner {
+  position: relative;
+  height: 396px;
+  min-height: 396px;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid rgb(233 184 83 / 55%);
+  border-radius: 22px;
+  background: #08070a;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 42%);
+}
+
+.hero-banner::before,
+.hero-banner::after {
+  display: none;
+}
+
+.reference-banner {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: 50% 50%;
+  top: -21%;
+  max-width: none;
+}
+
+.reference-jackpot {
+  width: min(100%, 976px);
+  height: auto;
+  display: block;
+  margin: 24px auto 20px;
+}
+
+.quick-actions {
+  gap: 18px;
+  margin: 22px 20px;
+}
+
+.reference-action {
+  min-width: 0;
+  height: auto;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  box-shadow: none;
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.reference-action:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.reference-action img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+.reference-category-wrap,
+.reference-game-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #090908;
+}
+
+.reference-categories,
+.reference-games {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.category-hotspots,
+.game-hotspots {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+
+.category-hotspots {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.game-hotspots {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.category-hotspots button,
+.game-hotspots button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.category-hotspots button:focus-visible,
+.game-hotspots button:focus-visible {
+  outline: 2px solid #fff0b4;
+  outline-offset: -5px;
+}
+
+@media (max-width: 620px) {
+  #app-main {
+    padding-inline: 10px;
+  }
+
+  .hero-banner {
+    height: clamp(250px, 38.6vw, 280px);
+    min-height: 250px;
+    border-radius: 16px;
+  }
+
+  .reference-banner {
+    top: -20.8vw;
+  }
+
+  .quick-actions {
+    gap: 8px;
+    margin: 14px 4px;
+  }
+
+  .reference-action,
+  .reference-action img {
+    border-radius: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-banner {
+    height: clamp(250px, 38.6vw, 280px);
+    min-height: 250px;
+  }
+
+  .reference-banner {
+    top: -20.8vw;
+  }
+
+  .reference-jackpot {
+    margin: 15px auto;
+  }
+
+  .reference-category-wrap,
+  .reference-game-wrap {
+    border-radius: 10px;
+  }
+}

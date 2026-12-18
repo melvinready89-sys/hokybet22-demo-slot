@@ -76,43 +76,28 @@ function renderHome() {
   const featuredGames = games.slice(0, 3);
   return `
     <section class="hero-banner">
-      <div class="hero-copy">
-        <p class="hero-kicker"><span>${svgIcon("sparkle", "kicker-illustration")}</span> WELCOME OFFER · 18+</p>
-        <h1><small>BONUS</small><em>NEW MEMBER</em><strong>100%</strong></h1>
-        <p class="hero-caption">Penawaran khusus untuk member baru.</p>
-        <button class="gold-button" type="button" data-route="promotions">Lihat Promosi <span>→</span></button>
-        <p class="hero-disclaimer">Contoh tampilan promo · syarat menunggu konfirmasi</p>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-halo"></div>
-        <div class="hero-crown">${svgIcon("crown", "hero-crown-illustration")}</div>
-        <div class="hero-reels"><span>7</span><span>7</span><span>7</span></div>
-        <div class="hero-coins">✦　✧　✦</div>
-        <span class="hero-spark hero-spark-one">${svgIcon("sparkle", "hero-spark-illustration")}</span>
-        <span class="hero-spark hero-spark-two">${svgIcon("sparkle", "hero-spark-illustration")}</span>
-      </div>
+      <img class="reference-banner" src="assets/reference/full-reference.png" alt="Banner promosi Hokybet22">
       <div class="hero-pagination" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </section>
 
     <section class="quick-actions" aria-label="Akun">
-      <button class="primary-action" type="button" data-route="register"><span aria-hidden="true">${svgIcon("user-plus", "action-illustration")}</span> Daftar Sekarang</button>
-      <button class="secondary-action" type="button" data-route="login"><span aria-hidden="true">${svgIcon("login", "action-illustration")}</span> Masuk</button>
+      <button class="reference-action register-action" type="button" data-route="register" aria-label="Daftar Sekarang">
+        <img src="assets/reference/register.png" alt="Daftar Sekarang">
+      </button>
+      <button class="reference-action login-action" type="button" data-route="login" aria-label="Masuk">
+        <img src="assets/reference/login.png" alt="Masuk">
+      </button>
     </section>
 
-    <section class="jackpot-card">
-      <div class="jackpot-emblem">${svgIcon("crown", "jackpot-crown")}<strong>JACKPOT</strong><small>PROGRESIF</small></div>
-      <div class="jackpot-value"><small>INFO JACKPOT</small><strong>MENUNGGU DATA</strong></div>
-      <span class="jackpot-spark" aria-hidden="true">${svgIcon("sparkle", "jackpot-spark-illustration")}</span>
-    </section>
+    <img class="reference-jackpot" src="assets/reference/jackpot.png" alt="Jackpot progresif IDR 14.581.253.140">
 
     <section class="content-section">
       <div class="section-title"><h2>Kategori</h2><span class="title-mark"></span></div>
-      <div class="category-grid">
-        ${categories.map((category, index) => `
-          <button class="category-card ${index === 0 ? "selected" : ""}" type="button" data-category="${category.id}">
-            <span class="category-icon">${svgIcon(category.icon, "category-illustration")}</span>
-            <span>${category.label}</span>
-          </button>`).join("")}
+      <div class="reference-category-wrap">
+        <img class="reference-categories" src="assets/reference/categories.png" alt="Kategori permainan">
+        <div class="category-hotspots" aria-label="Kategori">
+          ${categories.map(category => `<button type="button" data-category="${category.id}" aria-label="${category.label}"></button>`).join("")}
+        </div>
       </div>
     </section>
 
@@ -121,7 +106,12 @@ function renderHome() {
         <h2>Game Populer</h2>
         <button type="button" data-route="games">Lihat Semua <span>→</span></button>
       </div>
-      <div class="game-grid home-game-grid">${featuredGames.map(gameCard).join("")}</div>
+      <div class="reference-game-wrap">
+        <img class="reference-games" src="assets/reference/games.png" alt="Game populer">
+        <div class="game-hotspots" aria-label="Permainan populer">
+          ${featuredGames.map(game => `<button type="button" data-game="${game.id}" aria-label="${game.title}"></button>`).join("")}
+        </div>
+      </div>
     </section>
 
     <section class="promo-strip">

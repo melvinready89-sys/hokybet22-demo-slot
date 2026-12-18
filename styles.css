@@ -2129,62 +2129,7 @@ a {
   }
 }
 
-/* Compact mobile ordering to match the reference */
-@media (max-width: 620px) {
-  #app-main {
-    padding-top: 10px;
-    padding-right: 10px;
-    padding-bottom: 118px;
-    padding-left: 10px;
-  }
-
-  .hero-banner {
-    height: clamp(218px, 38vw, 280px);
-    min-height: 218px;
-  }
-
-  .reference-banner {
-    top: -19.5vw;
-  }
-
-  .quick-actions {
-    gap: 8px;
-    margin: 12px 4px 10px;
-  }
-
-  .reference-action {
-    line-height: 0;
-  }
-
-  .reference-action img {
-    width: 100%;
-    aspect-ratio: 490 / 132;
-    object-fit: cover;
-  }
-
-  .reference-jackpot {
-    margin: 12px auto 14px;
-  }
-
-  .content-section {
-    margin: 14px 0 16px;
-  }
-
-  .content-section .section-title {
-    margin: 0 5px 8px;
-  }
-
-  .reference-category-wrap,
-  .reference-game-wrap {
-    border-radius: 10px;
-  }
-
-  .reference-categories,
-  .reference-games {
-    width: 100%;
-  }
-}
-
+/* Reference artwork layout */
 .site-shell {
   background:
     radial-gradient(ellipse at 50% 20%, rgb(112 29 15 / 16%), transparent 28rem),
@@ -2201,75 +2146,19 @@ a {
 }
 
 .hero-banner {
-  border-color: #d4a64d;
-  box-shadow:
-    0 0 0 2px rgb(92 48 10 / 42%),
-    0 10px 24px rgb(0 0 0 / 48%),
-    0 0 18px rgb(220 159 63 / 12%);
-}
-
-.reference-action {
-  filter: drop-shadow(0 5px 8px rgb(0 0 0 / 32%));
-}
-
-.reference-action:hover {
-  filter: brightness(1.07) drop-shadow(0 7px 10px rgb(0 0 0 / 38%));
-  transform: translateY(-1px);
-}
-
-.reference-jackpot {
-  filter: drop-shadow(0 7px 12px rgb(0 0 0 / 42%));
-}
-
-.reference-category-wrap,
-.reference-game-wrap {
-  border: 1px solid rgb(227 179 82 / 28%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 236 170 / 8%),
-    0 7px 16px rgb(0 0 0 / 30%);
-}
-
-.content-section .section-title {
-  min-height: 30px;
-  align-items: center;
-}
-
-.bottom-nav {
-  border-top-color: rgb(238 190 90 / 46%);
-  background: rgb(8 7 6 / 98%);
-  box-shadow: 0 -8px 28px rgb(0 0 0 / 52%);
-}
-
-.bottom-nav button.active {
-  text-shadow: 0 0 12px rgb(255 210 101 / 46%);
-
-  #app-main {
-    padding-inline: 10px;
-  }
-
-  .quick-actions {
-    gap: 8px;
-    margin: 14px 4px;
-  }
-
-  .reference-action,
-  .reference-action img {
-    border-radius: 13px;
-  }
-}
-
-/* Exact reference artwork blocks */
-.hero-banner {
   position: relative;
   height: 396px;
   min-height: 396px;
   display: block;
   overflow: hidden;
   padding: 0;
-  border: 1px solid rgb(233 184 83 / 55%);
+  border: 1px solid #d4a64d;
   border-radius: 22px;
   background: #08070a;
-  box-shadow: 0 14px 34px rgb(0 0 0 / 42%);
+  box-shadow:
+    0 0 0 2px rgb(92 48 10 / 42%),
+    0 14px 34px rgb(0 0 0 / 48%),
+    0 0 18px rgb(220 159 63 / 12%);
 }
 
 .hero-banner::before,
@@ -2280,12 +2169,12 @@ a {
 .reference-banner {
   position: absolute;
   left: 0;
+  top: -21%;
   width: 100%;
   height: auto;
+  max-width: none;
   object-fit: cover;
   object-position: 50% 50%;
-  top: -21%;
-  max-width: none;
 }
 
 .reference-jackpot {
@@ -2293,6 +2182,7 @@ a {
   height: auto;
   display: block;
   margin: 24px auto 20px;
+  filter: drop-shadow(0 7px 12px rgb(0 0 0 / 42%));
 }
 
 .quick-actions {
@@ -2309,11 +2199,12 @@ a {
   border-radius: 18px;
   background: transparent;
   box-shadow: none;
+  filter: drop-shadow(0 5px 8px rgb(0 0 0 / 32%));
   transition: filter 150ms ease, transform 150ms ease;
 }
 
 .reference-action:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.07) drop-shadow(0 7px 10px rgb(0 0 0 / 38%));
   transform: translateY(-1px);
 }
 
@@ -2329,8 +2220,12 @@ a {
   position: relative;
   width: 100%;
   overflow: hidden;
+  border: 1px solid rgb(227 179 82 / 28%);
   border-radius: 14px;
   background: #090908;
+  box-shadow:
+    inset 0 1px 0 rgb(255 236 170 / 8%),
+    0 7px 16px rgb(0 0 0 / 30%);
 }
 
 .reference-categories,
@@ -2369,44 +2264,57 @@ a {
   outline-offset: -5px;
 }
 
+.content-section {
+  margin: 14px 0 16px;
+}
+
+.content-section .section-title {
+  min-height: 30px;
+  margin: 0 5px 8px;
+  align-items: center;
+}
+
+.bottom-nav {
+  border-top-color: rgb(238 190 90 / 46%);
+  background: rgb(8 7 6 / 98%);
+  box-shadow: 0 -8px 28px rgb(0 0 0 / 52%);
+}
+
+.bottom-nav button.active {
+  text-shadow: 0 0 12px rgb(255 210 101 / 46%);
+}
+
 @media (max-width: 620px) {
   #app-main {
-    padding-inline: 10px;
+    padding: 10px 10px 118px;
   }
 
   .hero-banner {
-    height: clamp(250px, 38.6vw, 280px);
-    min-height: 250px;
+    height: 278px;
+    min-height: 278px;
     border-radius: 16px;
   }
 
   .reference-banner {
-    top: -20.8vw;
+    top: -150px;
   }
 
   .quick-actions {
     gap: 8px;
-    margin: 14px 4px;
+    margin: 12px 4px 10px;
   }
 
   .reference-action,
   .reference-action img {
     border-radius: 13px;
   }
-}
 
-@media (max-width: 760px) {
-  .hero-banner {
-    height: clamp(250px, 38.6vw, 280px);
-    min-height: 250px;
-  }
-
-  .reference-banner {
-    top: -20.8vw;
+  .reference-action {
+    line-height: 0;
   }
 
   .reference-jackpot {
-    margin: 15px auto;
+    margin: 12px auto 14px;
   }
 
   .reference-category-wrap,

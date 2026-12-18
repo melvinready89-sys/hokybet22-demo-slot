@@ -73,16 +73,19 @@ function renderHome() {
   return `
     <section class="hero-banner">
       <div class="hero-copy">
-        <p class="hero-kicker"><span>✦</span> KHUSUS ANGGOTA BARU</p>
-        <h1>SELAMAT<br><em>DATANG</em></h1>
-        <p>Temukan permainan favorit dan informasi terbaru Hokybet22.</p>
+        <p class="hero-kicker"><span>✦</span> WELCOME OFFER · 18+</p>
+        <h1><small>BONUS</small><em>NEW MEMBER</em><strong>100%</strong></h1>
+        <p class="hero-caption">Penawaran khusus untuk member baru.</p>
         <button class="gold-button" type="button" data-route="promotions">Lihat Promosi <span>→</span></button>
+        <p class="hero-disclaimer">Contoh tampilan promo · syarat menunggu konfirmasi</p>
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-halo"></div>
         <div class="hero-crown">♛</div>
         <div class="hero-reels"><span>7</span><span>7</span><span>7</span></div>
         <div class="hero-coins">✦　✧　✦</div>
+        <span class="hero-spark hero-spark-one">✦</span>
+        <span class="hero-spark hero-spark-two">✧</span>
       </div>
       <div class="hero-pagination" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </section>

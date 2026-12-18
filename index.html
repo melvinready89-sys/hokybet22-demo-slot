@@ -3,59 +3,57 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#10120f">
-    <meta name="description" content="Halaman demo Hokybet22.">
-    <title>Hokybet22 — Halaman Demo</title>
+    <meta name="theme-color" content="#090807">
+    <meta name="description" content="Hokybet22 - halaman hiburan dan permainan.">
+    <title>Hokybet22</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="#" aria-label="Hokybet22 beranda">
-        <span class="brand-mark" aria-hidden="true">H</span>
-        <span>HOKYBET<span class="brand-accent">22</span></span>
-      </a>
-      <span class="header-note">HALAMAN DEMO</span>
-    </header>
-
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-content">
-          <p class="eyebrow"><span class="status-dot"></span> PROYEK DALAM PERSIAPAN</p>
-          <h1 id="hero-title">Selamat datang di<br><span>Hokybet22</span></h1>
-          <p class="intro">
-            Ini adalah halaman awal untuk proyek website. Tampilan dan fitur
-            selanjutnya akan disiapkan di sini.
-          </p>
-          <a class="button" href="#tentang">Lihat informasi <span aria-hidden="true">↓</span></a>
+    <div class="site-shell">
+      <header class="topbar">
+        <button class="icon-button" type="button" data-action="menu" aria-label="Buka menu">
+          <span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+        <a class="brand" href="#/home" data-route="home" aria-label="Hokybet22 Beranda">
+          <span class="brand-crown" aria-hidden="true">♛</span>
+          <span class="brand-name">HOKYBET<span>22</span></span>
+        </a>
+        <div class="header-actions">
+          <button class="icon-button" type="button" data-route="support" aria-label="Bantuan">🎧</button>
+          <button class="icon-button notification-button" type="button" data-route="notifications" aria-label="Notifikasi">
+            🔔<span class="notification-dot"></span>
+          </button>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="art-card">
-            <span class="sparkle">✦</span>
-            <span class="art-symbol">H<span>22</span></span>
-            <span class="art-caption">SEGERA HADIR</span>
-          </div>
-          <span class="floating-star star-one">✦</span>
-          <span class="floating-star star-two">✧</span>
-        </div>
-      </section>
+      </header>
 
-      <section class="info-panel" id="tentang" aria-labelledby="info-title">
-        <div class="info-icon" aria-hidden="true">i</div>
-        <div>
-          <h2 id="info-title">Tentang halaman ini</h2>
-          <p>
-            Ini merupakan halaman demo statis untuk melihat proses publikasi
-            website. Belum tersedia permainan, transaksi, atau layanan akun.
-          </p>
-        </div>
-      </section>
-    </main>
+      <div class="welcome-bar">
+        <span class="live-pill"><i></i> LIVE</span>
+        <p>Selamat datang di Hokybet22 — jelajahi permainan dan promosi terbaru</p>
+      </div>
 
-    <footer>
-      <p>© 2026 Hokybet22 · Halaman demo</p>
-      <p class="age-note">Konten untuk orang dewasa (18+)</p>
-    </footer>
+      <main id="app-main" tabindex="-1"></main>
+
+      <nav class="bottom-nav" aria-label="Navigasi utama">
+        <button type="button" data-route="home" data-nav="home">
+          <span aria-hidden="true">⌂</span><small>Beranda</small>
+        </button>
+        <button type="button" data-route="promotions" data-nav="promotions">
+          <span aria-hidden="true">🎁</span><small>Promosi</small>
+        </button>
+        <button class="nav-play" type="button" data-route="games" data-nav="games" aria-label="Permainan">
+          <span aria-hidden="true">777</span>
+        </button>
+        <button type="button" data-route="banking" data-nav="banking">
+          <span aria-hidden="true">🏦</span><small>Banking</small>
+        </button>
+        <button type="button" data-route="account" data-nav="account">
+          <span aria-hidden="true">👤</span><small>Akun</small>
+        </button>
+      </nav>
+
+      <div id="drawer-root"></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
   </body>
 </html>

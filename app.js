@@ -76,21 +76,9 @@ function renderHome() {
   const featuredGames = games.slice(0, 3);
   return `
     <section class="hero-banner">
-      <div class="hero-copy">
-        <p class="hero-kicker"><span>${svgIcon("sparkle", "kicker-illustration")}</span> WELCOME OFFER · 18+</p>
-        <h1><small>BONUS</small><em>NEW MEMBER</em><strong>100%</strong></h1>
-        <p class="hero-caption">Penawaran khusus untuk member baru.</p>
-        <button class="gold-button" type="button" data-route="promotions">Lihat Promosi <span>→</span></button>
-        <p class="hero-disclaimer">Contoh tampilan promo · syarat menunggu konfirmasi</p>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-halo"></div>
-        <div class="hero-crown">${svgIcon("crown", "hero-crown-illustration")}</div>
-        <div class="hero-reels"><span>7</span><span>7</span><span>7</span></div>
-        <div class="hero-coins">✦　✧　✦</div>
-        <span class="hero-spark hero-spark-one">${svgIcon("sparkle", "hero-spark-illustration")}</span>
-        <span class="hero-spark hero-spark-two">${svgIcon("sparkle", "hero-spark-illustration")}</span>
-      </div>
+      <button class="promo-banner-button" type="button" data-route="promotions" aria-label="Lihat promosi anggota baru">
+        <img class="promo-banner-image" src="assets/promo-banner.svg" alt="Bonus new member, 100 persen. Khusus member baru. Syarat dan ketentuan berlaku.">
+      </button>
       <div class="hero-pagination" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </section>
 

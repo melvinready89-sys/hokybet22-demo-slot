@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700" fill="none">
+  <defs>
+    <linearGradient id="velvet" x1="30" y1="80" x2="1500" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#120708"/>
+      <stop offset=".38" stop-color="#390912"/>
+      <stop offset=".68" stop-color="#160809"/>
+      <stop offset="1" stop-color="#090807"/>
+    </linearGradient>
+    <radialGradient id="rubyGlow" cx="0" cy="0" r="1" gradientTransform="matrix(650 390 -430 715 460 340)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9E1427" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#20070B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldGlow" cx="0" cy="0" r="1" gradientTransform="matrix(330 300 -300 330 1220 390)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D18A2A" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#4B210A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blush">
+      <stop stop-color="#D77C73" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#D77C73" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="faceLight" x1="1020" y1="280" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1D6" stop-opacity=".68"/>
+      <stop offset=".45" stop-color="#FFF1D6" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#7E3D38" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFF1BE"/>
+      <stop offset=".18" stop-color="#F8D984"/>
+      <stop offset=".48" stop-color="#B87523"/>
+      <stop offset=".7" stop-color="#FFE7A0"/>
+      <stop offset="1" stop-color="#A55B17"/>
+    </linearGradient>
+    <linearGradient id="typeGold" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFF9DF"/>
+      <stop offset=".28" stop-color="#FFE38D"/>
+      <stop offset=".55" stop-color="#D89A37"/>
+      <stop offset=".77" stop-color="#FFF0B7"/>
+      <stop offset="1" stop-color="#A45E18"/>
+    </linearGradient>
+    <linearGradient id="satin" x1="100" y1="40" x2="720" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2C46D"/>
+      <stop offset=".11" stop-color="#5C0B19"/>
+      <stop offset=".32" stop-color="#A50C27"/>
+      <stop offset=".53" stop-color="#26070D"/>
+      <stop offset=".75" stop-color="#78101D"/>
+      <stop offset="1" stop-color="#E7B85A"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="940" y1="170" x2="1310" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2B1713"/>
+      <stop offset=".28" stop-color="#10090A"/>
+      <stop offset=".55" stop-color="#4D2317"/>
+      <stop offset=".78" stop-color="#160A0B"/>
+      <stop offset="1" stop-color="#080708"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="1055" y1="245" x2="1234" y2="590" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE3C0"/>
+      <stop offset=".35" stop-color="#E9B99A"/>
+      <stop offset=".68" stop-color="#C98268"/>
+      <stop offset="1" stop-color="#8E4B41"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="1030" y1="490" x2="1270" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9B1730"/>
+      <stop offset=".45" stop-color="#30080F"/>
+      <stop offset=".72" stop-color="#6C1022"/>
+      <stop offset="1" stop-color="#12080A"/>
+    </linearGradient>
+    <linearGradient id="machine" x1="1260" y1="210" x2="1510" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF0B1"/>
+      <stop offset=".14" stop-color="#B97B22"/>
+      <stop offset=".38" stop-color="#401018"/>
+      <stop offset=".72" stop-color="#16090B"/>
+      <stop offset="1" stop-color="#E2AD4D"/>
+    </linearGradient>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="14" stdDeviation="17" flood-color="#000" flood-opacity=".75"/>
+    </filter>
+    <filter id="goldGlowFilter" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grain" width="170" height="170" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="21" r="1" fill="#FFE5A0" opacity=".22"/>
+      <circle cx="117" cy="73" r="1.2" fill="#F6C969" opacity=".16"/>
+      <circle cx="62" cy="143" r=".8" fill="#FFF2CC" opacity=".2"/>
+    </pattern>
+    <clipPath id="frame"><rect x="12" y="12" width="1576" height="676" rx="40"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1600" height="700" fill="url(#velvet)"/>
+    <rect width="1600" height="700" fill="url(#rubyGlow)"/>
+    <rect width="1600" height="700" fill="url(#goldGlow)"/>
+    <rect width="1600" height="700" fill="url(#grain)" opacity=".55"/>
+
+    <path d="M-120 70C135 108 88 310 294 383c174 61 339-30 470 115 56 62 77 131 155 177C616 651 441 600 317 541 165 468 118 381-25 344L-120 70Z" fill="url(#satin)" opacity=".82"/>
+    <path d="M-90 100C92 148 105 297 282 361c148 54 306-14 430 93" stroke="#FFE4A0" stroke-opacity=".58" stroke-width="4"/>
+    <path d="M-55 127C113 174 145 315 299 362c129 39 256 8 372 85" stroke="#5C0714" stroke-opacity=".8" stroke-width="17"/>
+    <path d="M-72 562c174-137 268-120 405-36 128 79 261 88 408 12" stroke="url(#gold)" stroke-width="5" opacity=".82"/>
+    <path d="M1130 716c104-126 268-138 525-11V458c-205-106-312-61-408 19-87 72-138 151-117 239Z" fill="url(#satin)" opacity=".64"/>
+    <path d="M1162 700c102-106 257-131 465-39" stroke="#FFE6A5" stroke-width="4" opacity=".67"/>
+
+    <g opacity=".82" fill="#F8D77F">
+      <path d="m105 193 4 14 14 4-14 4-4 14-4-14-14-4 14-4 4-14Zm541 357 4 14 14 4-14 4-4 14-4-14-14-4 14-4 4-14Zm786-412 4 14 14 4-14 4-4 14-4-14-14-4 14-4 4-14Z"/>
+      <circle cx="710" cy="178" r="3"/><circle cx="1522" cy="174" r="3"/><circle cx="94" cy="510" r="2.5"/>
+    </g>
+
+    <g filter="url(#shadow)" transform="translate(1260 178)">
+      <path d="M58 37 96 4l38 33 33-15 33 15 36-32 31 39 20 37-18 25v279c0 25-18 44-42 44H62c-25 0-43-19-43-44V106L1 81l25-48 32 4Z" fill="url(#machine)" stroke="url(#gold)" stroke-width="9"/>
+      <path d="M49 108c0-23 17-40 40-40h143c23 0 40 17 40 40v150H49V108Z" fill="#19090A" stroke="#F0CB71" stroke-width="7"/>
+      <path d="M58 119c0-15 11-27 27-27h151c15 0 27 12 27 27v124H58V119Z" fill="#FFF0C1"/>
+      <path d="M58 119c0-15 11-27 27-27h151c15 0 27 12 27 27v124H58V119Z" fill="url(#typeGold)" opacity=".46"/>
+      <path d="M141 94v148m72-148v148" stroke="#A76720" stroke-width="4"/>
+      <text x="74" y="211" fill="#9A1025" font-family="Georgia,serif" font-size="94" font-weight="bold">7</text>
+      <text x="151" y="211" fill="#9A1025" font-family="Georgia,serif" font-size="94" font-weight="bold">7</text>
+      <text x="218" y="211" fill="#9A1025" font-family="Georgia,serif" font-size="94" font-weight="bold">7</text>
+      <path d="m130 41 20-15 19 15 26-9 13 27H98l13-27 19 9Z" fill="url(#gold)" stroke="#FFF0B3" stroke-width="4"/>
+      <circle cx="130" cy="38" r="5" fill="#FFF0B3"/><circle cx="151" cy="23" r="6" fill="#FFF0B3"/><circle cx="171" cy="38" r="5" fill="#FFF0B3"/>
+      <path d="M75 287h171m-157 16h142m-158 20h174" stroke="#D8A943" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+      <ellipse cx="145" cy="372" rx="75" ry="15" fill="#EABF5D" opacity=".3" filter="url(#softGlow)"/>
+    </g>
+
+    <g filter="url(#shadow)">
+      <path d="M945 228c9-91 73-144 157-140 90 4 147 74 144 176-2 86-27 145-66 207l-185-4c-44-66-58-145-50-239Z" fill="url(#hair)"/>
+      <path d="M1013 300c1-64 27-113 82-120 59-7 99 40 96 110-2 55-29 102-65 117-44 19-111-42-113-107Z" fill="url(#skin)"/>
+      <path d="M1013 300c1-64 27-113 82-120 59-7 99 40 96 110-2 55-29 102-65 117-44 19-111-42-113-107Z" fill="url(#faceLight)"/>
+      <ellipse cx="1048" cy="343" rx="24" ry="15" fill="url(#blush)"/>
+      <ellipse cx="1176" cy="343" rx="23" ry="15" fill="url(#blush)"/>
+      <path d="M1009 284c-13-93 34-150 107-154 72-4 116 45 119 117-30-10-48-30-62-58-30 31-77 50-150 50 6 22 5 41-14 68Z" fill="url(#hair)"/>
+      <path d="M1019 251c-31 34-49 90-26 155 13 39 43 90 73 120-18-54-30-106-24-156 5-43-5-81-23-119Z" fill="url(#hair)"/>
+      <path d="M1162 169c56 19 89 76 72 147-10 42-4 96 24 147 50-83 70-179 39-260-29-75-105-117-188-91 23 10 39 29 53 57Z" fill="url(#hair)"/>
+      <path d="M1039 298c17-13 38-14 57-4-16-2-32 0-48 8m100-9c13-9 28-8 41 1-13-3-25-1-37 5" fill="#553129"/>
+      <path d="M1044 308c12-10 28-11 42-3-11 13-27 15-42 3Zm101-3c11-9 23-8 35 1-10 11-23 12-35-1Z" fill="#FFF2DF"/>
+      <path d="M1044 308c12-10 28-11 42-3m59 0c11-9 23-8 35 1" fill="none" stroke="#2B1714" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="1067" cy="306" rx="5.5" ry="7" fill="#79513A"/>
+      <ellipse cx="1162" cy="304" rx="5.5" ry="7" fill="#79513A"/>
+      <ellipse cx="1067" cy="306" rx="2.6" ry="5" fill="#17100F"/>
+      <ellipse cx="1162" cy="304" rx="2.6" ry="5" fill="#17100F"/>
+      <circle cx="1069" cy="304" r="1.7" fill="#FFF8E7"/>
+      <circle cx="1164" cy="302" r="1.7" fill="#FFF8E7"/>
+      <path d="M1119 305c-7 23-12 39-8 47 4 5 11 5 18 1" fill="none" stroke="#A76152" stroke-width="3" stroke-linecap="round"/>
+      <path d="M1118 309c-4 18-7 29-5 36" fill="none" stroke="#FFE8D0" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+      <path d="M1091 375c9-7 17-11 25-11 9 0 18 4 28 11-8 10-17 15-27 15-10 0-19-5-26-15Z" fill="#842B35"/>
+      <path d="M1091 375c9-5 17-7 25-7 10 0 19 3 28 7-9 4-18 6-27 6-9 0-18-2-26-6Z" fill="#C55D61"/>
+      <path d="M1095 375c8-3 15-4 22-4 8 0 15 1 22 4" stroke="#FFE0C4" stroke-width="2" stroke-linecap="round"/>
+      <path d="M1031 331c17 10 35 13 53 8m72-8c14 7 28 7 42 0" fill="none" stroke="#F7D0AD" stroke-opacity=".47" stroke-width="3"/>
+      <path d="M1026 255c-27 58-19 133 6 191m164-258c39 49 47 108 31 173m-189-161c-16 60-8 111 8 154m126-192c30 42 37 88 34 134" fill="none" stroke="#D18A56" stroke-opacity=".42" stroke-width="5" stroke-linecap="round"/>
+      <path d="M1085 412c22 12 44 14 67 0l32 43-12 34c-43 30-94 24-127-10l11-35 29-32Z" fill="url(#skin)"/>
+      <path d="M1007 468c38-19 59-28 77-28 24 28 59 31 90 5 32 20 71 47 90 87l42 168H938l21-147c7-41 22-69 48-85Z" fill="url(#dress)" stroke="#D7A74C" stroke-width="5"/>
+      <path d="M1085 440c13 24 22 45 29 69m61-69c-12 27-22 49-27 69" stroke="url(#gold)" stroke-width="9"/>
+      <path d="M1112 443c12 5 25 6 38 0l-18 37-20-37Z" fill="#E3B451" stroke="#FFE5A0" stroke-width="3"/>
+      <path d="M1131 480v36" stroke="#F9D879" stroke-width="4"/>
+      <path d="M1123 512c-3-7 2-13 9-17 8 4 12 10 9 17l-9 9-9-9Z" fill="url(#gold)" stroke="#FFF0B3" stroke-width="2"/>
+      <path d="M1036 370c-8 24-19 35-31 42m177-37c10 23 20 31 34 39" stroke="#F3C56E" stroke-width="4"/>
+      <circle cx="1003" cy="415" r="7" fill="url(#gold)"/><circle cx="1219" cy="414" r="7" fill="url(#gold)"/>
+    </g>
+
+    <g opacity=".9" filter="url(#goldGlowFilter)">
+      <path d="m887 531 8 26 26 8-26 8-8 26-8-26-26-8 26-8 8-26Zm571-77 6 19 20 7-20 6-6 20-7-20-19-6 19-7 7-19Z" fill="#FFE8A1"/>
+    </g>
+
+    <g>
+      <text x="87" y="142" fill="#FFE9A7" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="8">HOKYBET22  •  WELCOME OFFER</text>
+      <path d="M87 169h430" stroke="url(#gold)" stroke-width="2" opacity=".76"/>
+      <text x="83" y="256" fill="url(#typeGold)" font-family="Georgia,serif" font-size="75" font-style="italic" font-weight="700" letter-spacing="3">BONUS</text>
+      <text x="84" y="321" fill="#FFF8E8" font-family="Arial,sans-serif" font-size="53" font-style="italic" font-weight="800" letter-spacing="1">NEW MEMBER</text>
+      <text x="72" y="448" fill="#6F3C0B" font-family="Georgia,serif" font-size="154" font-style="italic" font-weight="700" letter-spacing="-8">100%</text>
+      <text x="65" y="438" fill="url(#typeGold)" font-family="Georgia,serif" font-size="154" font-style="italic" font-weight="700" letter-spacing="-8" stroke="#FFE7A0" stroke-width="1">100%</text>
+      <path d="M96 490h434l-25 47H121l-25-47Z" fill="#2A1208" stroke="url(#gold)" stroke-width="3"/>
+      <path d="M112 498h401" stroke="#FFF0B5" stroke-opacity=".48" stroke-width="1"/>
+      <text x="313" y="523" fill="#FFE8A6" font-family="Arial,sans-serif" font-size="23" font-style="italic" font-weight="800" letter-spacing="2" text-anchor="middle">KHUSUS MEMBER BARU</text>
+      <text x="91" y="588" fill="#F3DDAE" font-family="Arial,sans-serif" font-size="19" letter-spacing="1">SYARAT &amp; KETENTUAN BERLAKU</text>
+      <text x="91" y="617" fill="#D6B77D" font-family="Arial,sans-serif" font-size="15" letter-spacing="1">Ilustrasi promo · detail mengikuti informasi resmi</text>
+    </g>
+
+    <rect x="13" y="13" width="1574" height="674" rx="39" stroke="#FFF0B4" stroke-opacity=".8" stroke-width="3"/>
+    <rect x="27" y="27" width="1546" height="646" rx="31" stroke="#B77D2A" stroke-opacity=".85" stroke-width="1.5"/>
+  </g>
+</svg>

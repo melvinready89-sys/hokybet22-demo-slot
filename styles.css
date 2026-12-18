@@ -1556,6 +1556,215 @@ a {
   }
 }
 
+.brand-crown,
+.ui-icon,
+.nav-icon,
+.nav-center-art,
+.category-illustration,
+.game-illustration,
+.filter-illustration,
+.promo-illustration,
+.promotion-illustration,
+.detail-illustration,
+.detail-game-illustration,
+.account-illustration,
+.kicker-illustration,
+.hero-crown-illustration,
+.hero-spark-illustration,
+.jackpot-crown,
+.jackpot-spark-illustration,
+.action-illustration,
+.drawer-icon,
+.empty-illustration {
+  display: block;
+  overflow: visible;
+}
+
+.brand-crown {
+  width: 34px;
+  height: 34px;
+}
+
+.ui-icon {
+  width: 27px;
+  height: 27px;
+}
+
+.nav-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.nav-center-art {
+  width: 52px;
+  height: 52px;
+}
+
+.bottom-nav .nav-play {
+  padding: 5px;
+}
+
+.category-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+}
+
+.category-illustration {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 7px rgb(255 198 61 / 32%));
+}
+
+.filter-illustration {
+  width: 19px;
+  height: 19px;
+}
+
+.game-art::before {
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 224 145 / 34%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 229 166 / 11%), transparent 66%);
+  box-shadow: 0 0 22px rgb(255 197 61 / 18%), inset 0 0 18px rgb(255 208 93 / 12%);
+  content: "";
+}
+
+.game-art-icon {
+  width: min(74%, 122px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.game-illustration {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 9px 10px rgb(0 0 0 / 55%));
+}
+
+.detail-game-illustration {
+  width: min(70%, 165px);
+  height: auto;
+  filter: drop-shadow(0 12px 16px rgb(0 0 0 / 55%));
+}
+
+.kicker-illustration {
+  width: 14px;
+  height: 14px;
+}
+
+.hero-crown {
+  width: 72px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+}
+
+.hero-crown-illustration {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 55%)) drop-shadow(0 0 12px rgb(255 211 93 / 48%));
+}
+
+.hero-spark-illustration {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-spark-one {
+  width: 20px;
+  height: 20px;
+}
+
+.hero-spark-two {
+  width: 28px;
+  height: 28px;
+}
+
+.action-illustration {
+  width: 29px;
+  height: 29px;
+}
+
+.jackpot-crown {
+  width: 34px;
+  height: 31px;
+  filter: drop-shadow(0 2px 6px rgb(255 203 71 / 38%));
+}
+
+.jackpot-spark-illustration {
+  width: 17px;
+  height: 17px;
+}
+
+.promo-illustration {
+  width: 34px;
+  height: 34px;
+}
+
+.promotion-art > span {
+  display: grid;
+  place-items: center;
+}
+
+.promotion-illustration {
+  width: 56px;
+  height: 56px;
+  filter: drop-shadow(0 4px 8px rgb(255 203 71 / 35%));
+}
+
+.detail-illustration {
+  width: 46px;
+  height: 46px;
+}
+
+.account-illustration {
+  width: 37px;
+  height: 37px;
+}
+
+.drawer-icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+}
+
+.empty-illustration {
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(0 0 10px rgb(255 203 71 / 36%));
+}
+
+.game-art:hover {
+  border-color: #fff0b5;
+  box-shadow:
+    inset 0 0 0 2px rgb(255 233 166 / 14%),
+    0 0 24px rgb(255 198 61 / 26%),
+    0 10px 24px rgb(0 0 0 / 45%);
+}
+
+@media (max-width: 620px) {
+  .brand-crown {
+    width: 27px;
+    height: 27px;
+  }
+
+  .nav-icon {
+    width: 27px;
+    height: 27px;
+  }
+
+  .nav-center-art {
+    width: 48px;
+    height: 48px;
+  }
+}
+
 @media (max-width: 370px) {
   .brand-name {
     font-size: 20px;

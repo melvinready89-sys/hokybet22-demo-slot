@@ -3,29 +3,29 @@ const drawerRoot = document.querySelector("#drawer-root");
 const toast = document.querySelector("#toast");
 
 const categories = [
-  { id: "popular", label: "Populer", icon: "♛" },
-  { id: "slot", label: "Slot", icon: "777" },
-  { id: "casino", label: "Live Casino", icon: "◉" },
-  { id: "sports", label: "Olahraga", icon: "⚽" },
-  { id: "poker", label: "Poker", icon: "♠" },
-  { id: "egame", label: "E-Game", icon: "⌘" }
+  { id: "popular", label: "Populer", icon: "crown" },
+  { id: "slot", label: "Slot", icon: "slot" },
+  { id: "casino", label: "Live Casino", icon: "roulette" },
+  { id: "sports", label: "Olahraga", icon: "ball" },
+  { id: "poker", label: "Poker", icon: "cards" },
+  { id: "egame", label: "E-Game", icon: "gamepad" }
 ];
 
 const games = [
-  { id: "dragon-gold", title: "Dragon's Gold", category: "slot", tag: "HOT", icon: "🐉", tone: "dragon" },
-  { id: "thunder-king", title: "Thunder King", category: "slot", tag: "NEW", icon: "⚡", tone: "thunder" },
-  { id: "crown-queen", title: "Crown Queen", category: "casino", tag: "HOT", icon: "👑", tone: "queen" },
-  { id: "golden-wheel", title: "Golden Wheel", category: "casino", tag: "", icon: "🎡", tone: "wheel" },
-  { id: "goal-rush", title: "Goal Rush", category: "sports", tag: "LIVE", icon: "⚽", tone: "goal" },
-  { id: "royal-poker", title: "Royal Poker", category: "poker", tag: "", icon: "🂡", tone: "poker" },
-  { id: "neon-arena", title: "Neon Arena", category: "egame", tag: "NEW", icon: "🎮", tone: "neon" },
-  { id: "lucky-seven", title: "Lucky Seven", category: "slot", tag: "", icon: "7️⃣", tone: "seven" }
+  { id: "dragon-gold", title: "Dragon's Gold", category: "slot", tag: "HOT", icon: "dragon", tone: "dragon" },
+  { id: "thunder-king", title: "Thunder King", category: "slot", tag: "NEW", icon: "storm", tone: "thunder" },
+  { id: "crown-queen", title: "Crown Queen", category: "casino", tag: "HOT", icon: "queen", tone: "queen" },
+  { id: "golden-wheel", title: "Golden Wheel", category: "casino", tag: "", icon: "roulette", tone: "wheel" },
+  { id: "goal-rush", title: "Goal Rush", category: "sports", tag: "LIVE", icon: "ball", tone: "goal" },
+  { id: "royal-poker", title: "Royal Poker", category: "poker", tag: "", icon: "cards", tone: "poker" },
+  { id: "neon-arena", title: "Neon Arena", category: "egame", tag: "NEW", icon: "gamepad", tone: "neon" },
+  { id: "lucky-seven", title: "Lucky Seven", category: "slot", tag: "", icon: "slot", tone: "seven" }
 ];
 
 const promotions = [
-  { id: "welcome", label: "ANGGOTA BARU", title: "Bonus Selamat Datang", detail: "Informasi bonus anggota baru akan ditampilkan setelah layanan promosi terhubung.", icon: "✦", tone: "red" },
-  { id: "daily", label: "SETIAP HARI", title: "Hadiah Harian", detail: "Cek informasi dan ketentuan promosi harian di sini.", icon: "♛", tone: "gold" },
-  { id: "weekend", label: "AKHIR PEKAN", title: "Promo Akhir Pekan", detail: "Promo akhir pekan akan diumumkan melalui halaman ini.", icon: "✧", tone: "purple" }
+  { id: "welcome", label: "ANGGOTA BARU", title: "Bonus Selamat Datang", detail: "Informasi bonus anggota baru akan ditampilkan setelah layanan promosi terhubung.", icon: "sparkle", tone: "red" },
+  { id: "daily", label: "SETIAP HARI", title: "Hadiah Harian", detail: "Cek informasi dan ketentuan promosi harian di sini.", icon: "gift", tone: "gold" },
+  { id: "weekend", label: "AKHIR PEKAN", title: "Promo Akhir Pekan", detail: "Promo akhir pekan akan diumumkan melalui halaman ini.", icon: "crown", tone: "purple" }
 ];
 
 let currentRoute = { page: "home", value: "" };
@@ -44,12 +44,16 @@ function navigate(page, value = "") {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function svgIcon(name, className = "") {
+  return `<svg class="${className}" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="assets/icons.svg#${name}"></use></svg>`;
+}
+
 function gameCard(game) {
   return `
     <article class="game-card">
       <button class="game-art ${game.tone}" type="button" data-game="${game.id}" aria-label="Buka ${game.title}">
         ${game.tag ? `<span class="game-tag">${game.tag}</span>` : ""}
-        <span class="game-art-icon" aria-hidden="true">${game.icon}</span>
+        <span class="game-art-icon">${svgIcon(game.icon, "game-illustration")}</span>
         <span class="play-mark" aria-hidden="true">▶</span>
       </button>
       <div class="game-meta">
@@ -73,7 +77,7 @@ function renderHome() {
   return `
     <section class="hero-banner">
       <div class="hero-copy">
-        <p class="hero-kicker"><span>✦</span> WELCOME OFFER · 18+</p>
+        <p class="hero-kicker"><span>${svgIcon("sparkle", "kicker-illustration")}</span> WELCOME OFFER · 18+</p>
         <h1><small>BONUS</small><em>NEW MEMBER</em><strong>100%</strong></h1>
         <p class="hero-caption">Penawaran khusus untuk member baru.</p>
         <button class="gold-button" type="button" data-route="promotions">Lihat Promosi <span>→</span></button>
@@ -81,24 +85,24 @@ function renderHome() {
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-halo"></div>
-        <div class="hero-crown">♛</div>
+        <div class="hero-crown">${svgIcon("crown", "hero-crown-illustration")}</div>
         <div class="hero-reels"><span>7</span><span>7</span><span>7</span></div>
         <div class="hero-coins">✦　✧　✦</div>
-        <span class="hero-spark hero-spark-one">✦</span>
-        <span class="hero-spark hero-spark-two">✧</span>
+        <span class="hero-spark hero-spark-one">${svgIcon("sparkle", "hero-spark-illustration")}</span>
+        <span class="hero-spark hero-spark-two">${svgIcon("sparkle", "hero-spark-illustration")}</span>
       </div>
       <div class="hero-pagination" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </section>
 
     <section class="quick-actions" aria-label="Akun">
-      <button class="primary-action" type="button" data-route="register"><span aria-hidden="true">♙＋</span> Daftar Sekarang</button>
-      <button class="secondary-action" type="button" data-route="login"><span aria-hidden="true">↪</span> Masuk</button>
+      <button class="primary-action" type="button" data-route="register"><span aria-hidden="true">${svgIcon("user-plus", "action-illustration")}</span> Daftar Sekarang</button>
+      <button class="secondary-action" type="button" data-route="login"><span aria-hidden="true">${svgIcon("login", "action-illustration")}</span> Masuk</button>
     </section>
 
     <section class="jackpot-card">
-      <div class="jackpot-emblem"><span>♛</span><strong>JACKPOT</strong><small>PROGRESIF</small></div>
+      <div class="jackpot-emblem">${svgIcon("crown", "jackpot-crown")}<strong>JACKPOT</strong><small>PROGRESIF</small></div>
       <div class="jackpot-value"><small>INFO JACKPOT</small><strong>MENUNGGU DATA</strong></div>
-      <span class="jackpot-spark" aria-hidden="true">✦</span>
+      <span class="jackpot-spark" aria-hidden="true">${svgIcon("sparkle", "jackpot-spark-illustration")}</span>
     </section>
 
     <section class="content-section">
@@ -106,7 +110,7 @@ function renderHome() {
       <div class="category-grid">
         ${categories.map((category, index) => `
           <button class="category-card ${index === 0 ? "selected" : ""}" type="button" data-category="${category.id}">
-            <span class="category-icon" aria-hidden="true">${category.icon}</span>
+            <span class="category-icon">${svgIcon(category.icon, "category-illustration")}</span>
             <span>${category.label}</span>
           </button>`).join("")}
       </div>
@@ -121,7 +125,7 @@ function renderHome() {
     </section>
 
     <section class="promo-strip">
-      <div><span class="promo-icon">✦</span><div><strong>Promosi terbaru</strong><p>Lihat informasi dan ketentuan yang tersedia</p></div></div>
+      <div><span class="promo-icon">${svgIcon("sparkle", "promo-illustration")}</span><div><strong>Promosi terbaru</strong><p>Lihat informasi dan ketentuan yang tersedia</p></div></div>
       <button type="button" data-route="promotions" aria-label="Buka promosi">→</button>
     </section>
     <p class="responsible-note">18+ · Bermain dengan bijak. Fitur akun dan transaksi menunggu koneksi layanan.</p>`;
@@ -135,9 +139,9 @@ function renderGames(category = "") {
   return `
     ${pageHeading("JELAJAHI", selected ? selected.label : "Semua Permainan", "Pilih kategori dan lihat koleksi permainan yang tersedia.")}
     <div class="filter-row">
-      ${categories.map(item => `<button class="filter-chip ${item.id === (category || "popular") ? "active" : ""}" type="button" data-category="${item.id}">${item.icon} <span>${item.label}</span></button>`).join("")}
+      ${categories.map(item => `<button class="filter-chip ${item.id === (category || "popular") ? "active" : ""}" type="button" data-category="${item.id}">${svgIcon(item.icon, "filter-illustration")} <span>${item.label}</span></button>`).join("")}
     </div>
-    <div class="game-grid">${filtered.length ? filtered.map(gameCard).join("") : `<div class="empty-state"><span>✦</span><h2>Belum ada permainan</h2><p>Kategori ini belum memiliki permainan.</p></div>`}</div>
+    <div class="game-grid">${filtered.length ? filtered.map(gameCard).join("") : `<div class="empty-state"><span>${svgIcon("sparkle", "empty-illustration")}</span><h2>Belum ada permainan</h2><p>Kategori ini belum memiliki permainan.</p></div>`}</div>
     <p class="responsible-note">Permainan hanya dapat dibuka setelah integrasi provider tersedia.</p>`;
 }
 
@@ -147,7 +151,7 @@ function renderPromotions() {
     <div class="promotion-list">
       ${promotions.map(promo => `
         <article class="promotion-card ${promo.tone}">
-          <div class="promotion-art"><span>${promo.icon}</span><small>${promo.label}</small></div>
+          <div class="promotion-art"><span>${svgIcon(promo.icon, "promotion-illustration")}</span><small>${promo.label}</small></div>
           <div class="promotion-content"><p class="section-kicker">${promo.label}</p><h2>${promo.title}</h2><p>${promo.detail}</p>
             <button type="button" class="outline-button" data-promo="${promo.id}">Lihat Detail <span>→</span></button>
           </div>
@@ -161,7 +165,7 @@ function renderPromotionDetail(id) {
   return `
     <button class="back-link" type="button" data-route="promotions">← Kembali ke Promosi</button>
     <article class="detail-panel ${promo.tone}">
-      <div class="detail-art">${promo.icon}</div>
+      <div class="detail-art">${svgIcon(promo.icon, "detail-illustration")}</div>
       <p class="section-kicker">${promo.label}</p>
       <h1>${promo.title}</h1>
       <p>${promo.detail}</p>
@@ -196,7 +200,7 @@ function renderAccount() {
   return `
     ${pageHeading("AREA MEMBER", "Akun", "Masuk atau buat akun untuk mengakses fitur member.")}
     <section class="account-panel">
-      <div class="account-avatar">♙</div>
+      <div class="account-avatar">${svgIcon("user", "account-illustration")}</div>
       <h2>Selamat datang</h2>
       <p>Silakan masuk atau daftar. Layanan akun menunggu koneksi backend.</p>
       <button class="primary-action full-width" type="button" data-route="login">Masuk</button>
@@ -227,7 +231,7 @@ function renderGameDetail(id) {
   return `
     <button class="back-link" type="button" data-route="games">← Kembali ke Permainan</button>
     <section class="game-detail">
-      <div class="game-detail-art ${game.tone}"><span>${game.icon}</span></div>
+      <div class="game-detail-art ${game.tone}"><span>${svgIcon(game.icon, "detail-game-illustration")}</span></div>
       <p class="section-kicker">${game.category.toUpperCase()} ${game.tag ? `· ${game.tag}` : ""}</p>
       <h1>${game.title}</h1>
       <p>Informasi permainan. Provider belum terhubung, sehingga permainan belum dapat dijalankan.</p>
@@ -249,7 +253,7 @@ function renderSupport() {
 function renderNotifications() {
   return `
     ${pageHeading("PEMBARUAN", "Notifikasi", "Pengumuman dan aktivitas akun.")}
-    <div class="empty-state panel"><span>♧</span><h2>Belum ada notifikasi</h2><p>Notifikasi akan muncul di halaman ini setelah layanan terhubung.</p></div>`;
+    <div class="empty-state panel"><span>${svgIcon("bell", "empty-illustration")}</span><h2>Belum ada notifikasi</h2><p>Notifikasi akan muncul di halaman ini setelah layanan terhubung.</p></div>`;
 }
 
 function renderNotFound() {
@@ -298,11 +302,11 @@ function toggleDrawer(open) {
     <div class="drawer-backdrop" data-action="close-menu">
       <aside class="drawer" aria-label="Menu" onclick="event.stopPropagation()">
         <div class="drawer-heading"><span class="brand-name">HOKYBET<span>22</span></span><button type="button" class="icon-button" data-action="close-menu" aria-label="Tutup menu">×</button></div>
-        <button type="button" data-route="home">⌂ <span>Beranda</span></button>
-        <button type="button" data-route="games">777 <span>Permainan</span></button>
-        <button type="button" data-route="promotions">✦ <span>Promosi</span></button>
-        <button type="button" data-route="banking">♜ <span>Banking</span></button>
-        <button type="button" data-route="support">? <span>Bantuan</span></button>
+        <button type="button" data-route="home">${svgIcon("home", "drawer-icon")} <span>Beranda</span></button>
+        <button type="button" data-route="games">${svgIcon("slot", "drawer-icon")} <span>Permainan</span></button>
+        <button type="button" data-route="promotions">${svgIcon("gift", "drawer-icon")} <span>Promosi</span></button>
+        <button type="button" data-route="banking">${svgIcon("bank", "drawer-icon")} <span>Banking</span></button>
+        <button type="button" data-route="support">${svgIcon("headset", "drawer-icon")} <span>Bantuan</span></button>
         <p class="drawer-note">18+ · Bermain dengan bijak.</p>
       </aside>
     </div>`;

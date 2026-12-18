@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold" x1="0" x2="0.8" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff3bd"/>
+      <stop offset="0.38" stop-color="#f2ca65"/>
+      <stop offset="0.7" stop-color="#b87520"/>
+      <stop offset="1" stop-color="#ffe9a0"/>
+    </linearGradient>
+    <linearGradient id="ruby" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#ff6574"/>
+      <stop offset="1" stop-color="#92081c"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff9e8"/>
+      <stop offset="1" stop-color="#b9a883"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#b5dfff"/>
+      <stop offset="1" stop-color="#4f7bd4"/>
+    </linearGradient>
+  </defs>
+  <symbol id="crown" viewBox="0 0 100 100">
+    <path d="M17 70 11 31l22 16L49 16l17 31 22-16-6 39H17Z" fill="url(#gold)" stroke="#fff0b3" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M19 78h59v8H19z" fill="#c08226" stroke="#ffe8a0" stroke-width="3"/>
+    <circle cx="12" cy="27" r="6" fill="#fff0b3"/><circle cx="49" cy="13" r="7" fill="#fff0b3"/><circle cx="90" cy="27" r="6" fill="#fff0b3"/>
+    <path d="m49 39 7 8-7 9-7-9 7-8Z" fill="url(#ruby)" stroke="#fff2c6" stroke-width="2"/>
+  </symbol>
+  <symbol id="slot" viewBox="0 0 100 100">
+    <rect x="14" y="12" width="72" height="76" rx="12" fill="#23130c" stroke="url(#gold)" stroke-width="6"/>
+    <rect x="23" y="28" width="54" height="36" rx="5" fill="#fff0bf" stroke="#d39a34" stroke-width="3"/>
+    <path d="M32 37v18m18-18v18m18-18v18" stroke="#8e1022" stroke-width="3"/>
+    <text x="50" y="55" fill="#a40a20" font-family="Georgia,serif" font-size="24" font-weight="bold" text-anchor="middle">777</text>
+    <circle cx="50" cy="76" r="4" fill="#f3ce72"/>
+    <path d="M7 25h8m70 0h8M23 7h54" stroke="#fff0b3" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="roulette" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="39" fill="#17100a" stroke="url(#gold)" stroke-width="6"/>
+    <circle cx="50" cy="50" r="30" fill="#72111c" stroke="#fff0b3" stroke-width="2"/>
+    <circle cx="50" cy="50" r="22" fill="#15100d" stroke="#d9aa50" stroke-width="2"/>
+    <path d="M50 20v12m21-3-9 10m18 11H68m-2 23-8-10m-16 10 5-12m-27 0h13m-4-25 9 10" stroke="#f4d276" stroke-width="4"/>
+    <circle cx="50" cy="50" r="8" fill="url(#gold)"/><circle cx="50" cy="50" r="3" fill="#7a1020"/>
+  </symbol>
+  <symbol id="ball" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="39" fill="url(#silver)" stroke="#fff4d6" stroke-width="4"/>
+    <path d="m50 33 12 9-5 15H43l-5-15 12-9Zm-12 9-13-3m32 3 14-3M43 57l-7 15m21-15 8 15M25 39l-8-9m58 9 8-9M36 72l-8 9m36-9 8 9" fill="#302b25" stroke="#302b25" stroke-width="5" stroke-linejoin="round"/>
+    <path d="m50 33 12 9-5 15H43l-5-15 12-9Z" fill="#34312c"/>
+  </symbol>
+  <symbol id="cards" viewBox="0 0 100 100">
+    <g transform="rotate(-13 39 52)">
+      <rect x="14" y="17" width="48" height="66" rx="6" fill="#fff4d5" stroke="url(#gold)" stroke-width="4"/>
+      <text x="23" y="43" fill="#9e1023" font-family="Georgia,serif" font-size="23" font-weight="bold">A</text>
+      <path d="M38 43c-12-10-19 4 0 18 19-14 12-28 0-18Z" fill="#a20d22"/>
+    </g>
+    <g transform="rotate(13 64 49)">
+      <rect x="40" y="14" width="47" height="67" rx="6" fill="#f8ead0" stroke="#fff0b3" stroke-width="3"/>
+      <text x="68" y="40" fill="#222" font-family="Georgia,serif" font-size="22" font-weight="bold">K</text>
+      <path d="m64 45 12 12-12 12-12-12 12-12Z" fill="#b88730"/>
+    </g>
+  </symbol>
+  <symbol id="gamepad" viewBox="0 0 100 100">
+    <path d="M22 37c3-10 10-15 20-15h16c10 0 17 5 20 15l8 29c3 12-9 19-18 10L57 62H43L32 76c-9 9-21 2-18-10l8-29Z" fill="url(#gold)" stroke="#fff1ba" stroke-width="4"/>
+    <path d="M34 37v18m-9-9h18" stroke="#301d0d" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="68" cy="42" r="4" fill="#991226"/><circle cx="77" cy="51" r="4" fill="#991226"/>
+    <circle cx="62" cy="54" r="3" fill="#321d0c"/><circle cx="72" cy="61" r="3" fill="#321d0c"/>
+  </symbol>
+  <symbol id="dragon" viewBox="0 0 100 100">
+    <path d="M19 72c-7-13-2-29 12-36l-8-17 23 10c13-8 29-5 39 5l-10 4 16 8-13 7c2 15-10 28-25 29l-5 11-9-10-15 3 5-11Z" fill="url(#gold)" stroke="#fff0b3" stroke-width="3" stroke-linejoin="round"/>
+    <path d="m23 36-12-13 21 5m31-2 9-15 4 21" fill="#c78625" stroke="#ffe8a0" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M65 48c7-4 14-3 20 1-7 5-14 6-21 4" fill="#65101b" stroke="#30070d" stroke-width="2"/>
+    <circle cx="58" cy="40" r="4" fill="#9a071b"/><circle cx="59" cy="39" r="1.5" fill="#fff4c9"/>
+    <path d="m29 59 12 2m-8 8 11 1m16-13 8 2" stroke="#9e5917" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="storm" viewBox="0 0 100 100">
+    <path d="M27 63c-12 0-18-8-16-18 2-8 9-13 18-13 4-14 17-22 31-18 9 2 15 9 17 18 11 0 19 8 18 18-1 8-8 13-17 13H27Z" fill="url(#silver)" stroke="#fff4d6" stroke-width="4"/>
+    <path d="m54 45-18 27h14l-4 20 24-34H55l9-13H54Z" fill="url(#gold)" stroke="#9c671d" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M20 20 16 13m64 12 7-6" stroke="#fff0b3" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="queen" viewBox="0 0 100 100">
+    <path d="m20 46 5-23 16 14 9-24 10 24 16-14 4 23H20Z" fill="url(#gold)" stroke="#fff1bc" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M25 50h50v9H25z" fill="#921024" stroke="#f8d77f" stroke-width="3"/>
+    <path d="M33 87c1-15 6-23 17-23s17 8 18 23H33Z" fill="url(#ruby)" stroke="#ffe9a4" stroke-width="3"/>
+    <path d="m50 64 8 10-8 9-8-9 8-10Z" fill="url(#gold)" stroke="#fff5ce" stroke-width="2"/>
+    <circle cx="25" cy="21" r="4" fill="#fff1bc"/><circle cx="50" cy="12" r="5" fill="#fff1bc"/><circle cx="76" cy="21" r="4" fill="#fff1bc"/>
+  </symbol>
+  <symbol id="headset" viewBox="0 0 100 100">
+    <path d="M18 53V45a32 32 0 0 1 64 0v8" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+    <rect x="12" y="47" width="18" height="30" rx="8" fill="#1c120b" stroke="#f5d477" stroke-width="4"/>
+    <rect x="70" y="47" width="18" height="30" rx="8" fill="#1c120b" stroke="#f5d477" stroke-width="4"/>
+    <path d="M78 77c-3 10-12 13-23 13h-8" fill="none" stroke="#f5d477" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="42" cy="90" r="4" fill="#f5d477"/>
+  </symbol>
+  <symbol id="bell" viewBox="0 0 100 100">
+    <path d="M24 69h52l-7-10V43c0-12-7-21-19-21s-19 9-19 21v16l-7 10Z" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M42 78c1 8 5 12 8 12s7-4 8-12" fill="none" stroke="#f5d477" stroke-width="5" stroke-linecap="round"/>
+    <path d="M50 13v6" stroke="#fff1bc" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="home" viewBox="0 0 100 100">
+    <path d="m12 48 38-34 38 34M23 43v43h20V61h14v25h20V43" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="gift" viewBox="0 0 100 100">
+    <path d="M17 43h66v43H17z" fill="#8f1020" stroke="url(#gold)" stroke-width="5"/>
+    <path d="M12 32h76v15H12z" fill="url(#gold)" stroke="#fff1bc" stroke-width="3"/>
+    <path d="M46 32h10v54H46z" fill="#f7d879"/>
+    <path d="M50 31C28 31 22 17 31 12c9-5 18 8 19 19Zm0 0c22 0 28-14 19-19-9-5-18 8-19 19Z" fill="none" stroke="#f7d879" stroke-width="5"/>
+  </symbol>
+  <symbol id="bank" viewBox="0 0 100 100">
+    <path d="m10 33 40-22 40 22H10Z" fill="url(#gold)" stroke="#fff1bc" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M15 39h70M15 81h70M9 89h82" stroke="#f3ce72" stroke-width="5" stroke-linecap="round"/>
+    <path d="M24 43v34m17-34v34m18-34v34m17-34v34" stroke="#fff0b3" stroke-width="6"/>
+  </symbol>
+  <symbol id="user" viewBox="0 0 100 100">
+    <circle cx="50" cy="31" r="18" fill="none" stroke="url(#gold)" stroke-width="6"/>
+    <path d="M17 87c2-20 13-31 33-31s31 11 33 31H17Z" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="user-plus" viewBox="0 0 100 100">
+    <circle cx="39" cy="29" r="17" fill="none" stroke="url(#gold)" stroke-width="6"/>
+    <path d="M9 84c2-20 12-31 30-31 11 0 20 5 25 14" fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M75 48v35m-17-17h34" stroke="#fff1bc" stroke-width="7" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="login" viewBox="0 0 100 100">
+    <path d="M53 19h27v62H53M13 50h53m-18-18 18 18-18 18" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="sparkle" viewBox="0 0 100 100">
+    <path d="M50 8c5 24 11 31 42 42-31 8-37 16-42 42C42 66 35 58 8 50 35 41 42 34 50 8Z" fill="url(#gold)" stroke="#fff1bc" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="83" cy="18" r="5" fill="#fff1bc"/><circle cx="18" cy="81" r="4" fill="#ed5260"/>
+  </symbol>
+</svg>

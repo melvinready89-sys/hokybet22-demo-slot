@@ -28,8 +28,57 @@ const promotions = [
   { id: "weekend", label: "AKHIR PEKAN", title: "Promo Akhir Pekan", detail: "Promo akhir pekan akan diumumkan melalui halaman ini.", icon: "crown", tone: "purple" }
 ];
 
+const providers = [
+  { initials: "PP", name: "Pragmatic Play" },
+  { initials: "PG", name: "PG Soft" },
+  { initials: "POP", name: "Pop Play" },
+  { initials: "88", name: "Slot 88" },
+  { initials: "AD", name: "Advant Play" },
+  { initials: "AG", name: "PlayAce" }
+];
+
 let currentRoute = { page: "home", value: "" };
 let toastTimer;
+
+const defaultState = {
+  account: null,
+  balance: 0,
+  transactions: [],
+  notifications: [
+    { id: 1, title: "Bonus anggota baru tersedia", text: "Syarat dan ketentuan promosi dapat dilihat di halaman Promosi.", read: false },
+    { id: 2, title: "Selamat datang di Hokybet22", text: "Mode demo aktif. Semua saldo dan transaksi hanya bersifat simulasi.", read: false }
+  ],
+  favorites: [],
+  claimedPromotions: []
+};
+
+function readState() {
+  try {
+    return { ...defaultState, ...JSON.parse(localStorage.getItem("hokybet22-demo") || "{}") };
+  } catch {
+    return { ...defaultState };
+  }
+}
+
+let demoState = readState();
+
+function saveState() {
+  localStorage.setItem("hokybet22-demo", JSON.stringify(demoState));
+}
+
+function formatRupiah(value) {
+  return new Intl.NumberFormat("id-ID").format(value);
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
 
 function routeFromHash() {
   const parts = window.location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
@@ -77,7 +126,6 @@ function renderHome() {
   return `
     <section class="hero-banner">
       <img class="reference-banner" src="assets/reference/full-reference.png" alt="Banner promosi Hokybet22">
-      <div class="hero-pagination" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </section>
 
     <section class="quick-actions" aria-label="Akun">
@@ -112,6 +160,51 @@ function renderHome() {
           ${featuredGames.map(game => `<button type="button" data-game="${game.id}" aria-label="${game.title}"></button>`).join("")}
         </div>
       </div>
+    </section>
+
+    <section class="content-section feature-section">
+      <div class="section-title section-title-link">
+        <h2>Togel <span class="section-status">DATA DEMO</span></h2>
+        <button type="button" data-action="pending">Semua <span>→</span></button>
+      </div>
+      <div class="results-rail">
+        ${[
+          { name: "Macau", flag: "MO" },
+          { name: "Singapore", flag: "SG" }
+        ].map(result => `
+          <article class="result-card">
+            <div class="result-card-heading"><span class="result-country-mark">${result.flag}</span><strong>${result.name}</strong><small>DEMO</small></div>
+            <strong class="result-placeholder">— — — —</strong>
+            <p>Data hasil belum terhubung</p>
+          </article>`).join("")}
+      </div>
+    </section>
+
+    <section class="content-section feature-section">
+      <div class="section-title section-title-link">
+        <h2>Football <span class="section-status">STATUS</span></h2>
+        <button type="button" data-action="pending">Semua <span>→</span></button>
+      </div>
+      <article class="football-empty">
+        ${svgIcon("ball", "football-icon")}
+        <div><strong>Belum ada pertandingan</strong><p>Jadwal pertandingan akan tampil setelah data resmi tersedia.</p></div>
+      </article>
+    </section>
+
+    <section class="content-section feature-section">
+      <div class="section-title section-title-link">
+        <h2>Penyedia Game</h2>
+        <span class="provider-caption">Koleksi demo</span>
+      </div>
+      <div class="provider-grid">
+        ${providers.map(provider => `
+          <button class="provider-card" type="button" data-action="pending">
+            <span class="provider-mark">${provider.initials}</span>
+            <strong>${provider.name}</strong>
+            <span class="provider-arrow">›</span>
+          </button>`).join("")}
+      </div>
+      <p class="responsible-note">Nama penyedia ditampilkan sebagai contoh. Integrasi provider belum tersedia.</p>
     </section>
 
 `;
@@ -155,8 +248,11 @@ function renderPromotionDetail(id) {
       <p class="section-kicker">${promo.label}</p>
       <h1>${promo.title}</h1>
       <p>${promo.detail}</p>
-      <div class="notice-box">Informasi promosi dan proses klaim belum terhubung ke layanan backend.</div>
-      <button class="gold-button" type="button" data-action="pending">Informasi Klaim <span>→</span></button>
+      <div class="promotion-terms">
+        <h2>Ringkasan Ketentuan</h2>
+        <ul><li>Hanya untuk akun demo yang terdaftar</li><li>Saldo bonus tidak dapat ditarik</li><li>Ketentuan lengkap mengikuti promosi resmi</li></ul>
+      </div>
+      <button class="gold-button" type="button" data-action="claim-promo" data-promo-id="${promo.id}" ${demoState.claimedPromotions.includes(promo.id) ? "disabled" : ""}>${demoState.claimedPromotions.includes(promo.id) ? "Sudah Diaktifkan" : "Aktivasi Demo"} <span>→</span></button>
     </article>`;
 }
 
@@ -167,14 +263,23 @@ function renderBanking(tab = "deposit") {
     { id: "history", label: "Riwayat" }
   ];
   const body = tab === "history"
-    ? `<div class="empty-state"><span>▤</span><h2>Belum ada riwayat</h2><p>Riwayat transaksi akan muncul setelah layanan banking terhubung.</p></div>`
-    : `<form class="service-form" data-form="banking">
+    ? `${demoState.transactions.length ? `
+        <div class="transaction-list">
+          ${demoState.transactions.map(item => `
+            <article class="transaction-row">
+              <div class="transaction-icon ${item.type.toLowerCase() === "withdraw" ? "out" : ""}">${item.type === "Withdraw" ? "↗" : "↙"}</div>
+              <div class="transaction-main"><strong>${item.type}</strong><small>${item.id} · ${item.date}</small></div>
+              <div class="transaction-amount"><strong>${item.type === "Withdraw" ? "-" : "+"} Rp ${formatRupiah(item.amount)}</strong><small>${item.status}</small></div>
+            </article>`).join("")}
+        </div>` : `<div class="empty-state"><span>▤</span><h2>Belum ada riwayat</h2><p>Riwayat transaksi akan muncul di sini.</p></div>`}`
+    : `    <div class="balance-card"><span>Saldo simulasi</span><strong>Rp ${formatRupiah(demoState.balance)}</strong></div>
+      <form class="service-form" data-form="banking" data-tab="${tab}">
         <label for="bank-amount">Jumlah ${tab === "deposit" ? "deposit" : "withdraw"}</label>
         <div class="input-wrap"><span>Rp</span><input id="bank-amount" name="amount" inputmode="numeric" placeholder="Masukkan jumlah" required></div>
         <label for="bank-method">Metode</label>
         <select id="bank-method" name="method" required><option value="">Pilih metode</option><option>Transfer bank</option><option>E-wallet</option></select>
-        <button class="primary-action full-width" type="submit">Lanjutkan ${tab === "deposit" ? "Deposit" : "Withdraw"} <span>→</span></button>
-        <p class="form-note">Transaksi belum diproses. Integrasi backend banking belum tersedia.</p>
+        <button class="primary-action full-width" type="submit">${tab === "deposit" ? "Konfirmasi Deposit" : "Konfirmasi Withdraw"} <span>→</span></button>
+        <p class="form-note">Simulasi lokal: saldo tidak memiliki nilai finansial dan tidak terhubung ke rekening.</p>
       </form>`;
   return `
     ${pageHeading("AKUN", "Banking", "Kelola informasi deposit, withdraw, dan riwayat.")}
@@ -183,6 +288,23 @@ function renderBanking(tab = "deposit") {
 }
 
 function renderAccount() {
+  if (demoState.account) {
+    return `
+      ${pageHeading("AREA MEMBER", "Akun Saya", "Kelola profil dan aktivitas demo Anda.")}
+      <section class="account-panel profile-panel">
+        <div class="account-avatar">${svgIcon("user", "account-illustration")}</div>
+        <span class="verified-pill">Terverifikasi Demo</span>
+        <h2>${escapeHTML(demoState.account.name)}</h2>
+        <p>@${escapeHTML(demoState.account.username)}</p>
+        <div class="profile-stats">
+          <div><small>Saldo Demo</small><strong>Rp ${formatRupiah(demoState.balance)}</strong></div>
+          <div><small>Favorit</small><strong>${demoState.favorites.length} game</strong></div>
+        </div>
+        <button class="primary-action full-width" type="button" data-route="banking">Kelola Banking</button>
+        <button class="secondary-action full-width" type="button" data-action="logout">Keluar</button>
+      </section>
+      <button class="help-row" type="button" data-route="support"><span>Pusat bantuan</span><b>→</b></button>`;
+  }
   return `
     ${pageHeading("AREA MEMBER", "Akun", "Masuk atau buat akun untuk mengakses fitur member.")}
     <section class="account-panel">
@@ -206,7 +328,7 @@ function renderAuth(mode) {
       ${registering ? `<label for="phone">Nomor telepon</label><input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" required>` : ""}
       <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="${registering ? "new-password" : "current-password"}" placeholder="Masukkan password" required>
       <button class="primary-action full-width" type="submit">${registering ? "Daftar" : "Masuk"} <span>→</span></button>
-      <p class="form-note">Form belum mengirim atau menyimpan data. API akun belum terhubung.</p>
+      <p class="form-note">Mode demo: data disimpan hanya pada perangkat ini.</p>
       <button class="text-button" type="button" data-route="${registering ? "login" : "register"}">${registering ? "Sudah punya akun? Masuk" : "Belum punya akun? Daftar"}</button>
     </form>`;
 }
@@ -214,14 +336,18 @@ function renderAuth(mode) {
 function renderGameDetail(id) {
   const game = games.find(item => item.id === id);
   if (!game) return renderNotFound();
+  const favorite = demoState.favorites.includes(game.id);
   return `
     <button class="back-link" type="button" data-route="games">← Kembali ke Permainan</button>
     <section class="game-detail">
       <div class="game-detail-art ${game.tone}"><span>${svgIcon(game.icon, "detail-game-illustration")}</span></div>
       <p class="section-kicker">${game.category.toUpperCase()} ${game.tag ? `· ${game.tag}` : ""}</p>
       <h1>${game.title}</h1>
-      <p>Informasi permainan. Provider belum terhubung, sehingga permainan belum dapat dijalankan.</p>
-      <button class="gold-button" type="button" data-action="pending">Buka Permainan <span>→</span></button>
+      <p>Halaman demo ini hanya menampilkan informasi permainan. Provider belum terhubung dan tidak ada saldo atau uang nyata yang digunakan.</p>
+      <div class="game-detail-actions">
+        <button class="gold-button" type="button" data-action="play-demo" data-game-id="${game.id}">Mainkan Demo <span>→</span></button>
+        <button class="secondary-action favorite-button" type="button" data-action="favorite" data-game-id="${game.id}">${favorite ? "★ Favorit" : "☆ Tambah Favorit"}</button>
+      </div>
     </section>`;
 }
 
@@ -237,9 +363,18 @@ function renderSupport() {
 }
 
 function renderNotifications() {
+  const unread = demoState.notifications.filter(item => !item.read).length;
   return `
-    ${pageHeading("PEMBARUAN", "Notifikasi", "Pengumuman dan aktivitas akun.")}
-    <div class="empty-state panel"><span>${svgIcon("bell", "empty-illustration")}</span><h2>Belum ada notifikasi</h2><p>Notifikasi akan muncul di halaman ini setelah layanan terhubung.</p></div>`;
+    ${pageHeading("PEMBARUAN", "Notifikasi", unread ? `${unread} pemberitahuan belum dibaca.` : "Semua pemberitahuan sudah dibaca.")}
+    ${unread ? `<button class="outline-button mark-read" type="button" data-action="read-notifications">Tandai semua sudah dibaca</button>` : ""}
+    <div class="notification-list">
+      ${demoState.notifications.map(item => `
+        <article class="notification-card ${item.read ? "" : "unread"}">
+          <span class="notification-icon">${svgIcon("bell", "notification-illustration")}</span>
+          <div><h2>${item.title}</h2><p>${item.text}</p></div>
+          ${item.read ? "" : '<i aria-label="Belum dibaca"></i>'}
+        </article>`).join("")}
+    </div>`;
 }
 
 function renderNotFound() {
@@ -270,6 +405,8 @@ function render() {
       || (button.dataset.nav === "games" && ["game", "category"].includes(page));
     button.classList.toggle("active", active);
   });
+  const unreadDot = document.querySelector(".notification-dot");
+  if (unreadDot) unreadDot.hidden = !demoState.notifications.some(item => !item.read);
 }
 
 function showToast(message) {
@@ -334,12 +471,102 @@ document.addEventListener("click", event => {
   if (action === "menu") toggleDrawer(true);
   if (action === "close-menu") toggleDrawer(false);
   if (action === "pending") showToast("Fitur ini menunggu dokumentasi dan koneksi backend.");
+  if (action === "read-notifications") {
+    demoState.notifications.forEach(item => { item.read = true; });
+    saveState();
+    render();
+    showToast("Semua notifikasi telah ditandai dibaca.");
+  }
+  if (action === "logout") {
+    demoState.account = null;
+    saveState();
+    navigate("account");
+    showToast("Anda berhasil keluar dari akun demo.");
+  }
+  if (action === "claim-promo") {
+    if (!demoState.account) {
+      navigate("login");
+      showToast("Masuk atau daftar terlebih dahulu untuk mengaktifkan promosi demo.");
+      return;
+    }
+    const promoId = event.target.closest("[data-action]").dataset.promoId;
+    if (demoState.claimedPromotions.includes(promoId)) {
+      showToast("Promosi ini sudah diaktifkan di akun demo.");
+      return;
+    }
+    demoState.claimedPromotions.push(promoId);
+    saveState();
+    render();
+    showToast("Promosi demo berhasil diaktifkan untuk akun Anda.");
+  }
+  if (action === "favorite") {
+    const id = event.target.closest("[data-action]").dataset.gameId;
+    if (demoState.favorites.includes(id)) {
+      demoState.favorites = demoState.favorites.filter(item => item !== id);
+      showToast("Permainan dihapus dari favorit.");
+    } else {
+      demoState.favorites.push(id);
+      showToast("Permainan ditambahkan ke favorit.");
+    }
+    saveState();
+    render();
+  }
+  if (action === "play-demo") {
+    showToast("Permainan demo akan dibuka setelah provider visual terhubung.");
+  }
 });
 
 document.addEventListener("submit", event => {
   if (!event.target.matches("[data-form]")) return;
   event.preventDefault();
-  showToast("Belum dikirim: koneksi API backend belum dikonfigurasi.");
+  const form = event.target;
+  const formType = form.dataset.form;
+  if (formType === "login" || formType === "register") {
+    const data = new FormData(form);
+    const username = String(data.get("username") || "").trim();
+    const password = String(data.get("password") || "");
+    if (!username || password.length < 4) {
+      showToast("Username diperlukan dan password minimal 4 karakter.");
+      return;
+    }
+    demoState.account = {
+      name: formType === "register" ? String(data.get("name") || username) : username,
+      username
+    };
+    saveState();
+    navigate("account");
+    showToast(formType === "register" ? "Akun demo berhasil dibuat." : "Berhasil masuk ke akun demo.");
+  }
+  if (formType === "banking") {
+    const data = new FormData(form);
+    const amount = Number(String(data.get("amount") || "").replace(/\D/g, ""));
+    const method = String(data.get("method") || "");
+    if (!amount || amount < 10000) {
+      showToast("Masukkan jumlah minimal Rp 10.000.");
+      return;
+    }
+    if (!method) {
+      showToast("Pilih metode transaksi.");
+      return;
+    }
+    const tab = form.dataset.tab;
+    if (tab === "withdraw" && amount > demoState.balance) {
+      showToast("Saldo demo tidak mencukupi.");
+      return;
+    }
+    demoState.balance += tab === "deposit" ? amount : -amount;
+    const transaction = {
+      id: `TRX-${Date.now().toString().slice(-6)}`,
+      type: tab === "deposit" ? "Deposit" : "Withdraw",
+      amount,
+      status: "Simulasi",
+      date: new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short" }).format(new Date())
+    };
+    demoState.transactions.unshift(transaction);
+    saveState();
+    navigate("banking", "history");
+    showToast(`${transaction.type} demo berhasil diproses.`);
+  }
 });
 
 window.addEventListener("popstate", () => {
